@@ -584,6 +584,7 @@ class ChatService extends ChangeNotifier {
         this,
         capture: _captureTemporaryReferences,
         active: () => hasTransientGeneration,
+        sessionIds: () => _draftConversations.keys,
       );
       notifyListeners();
       if (safeLaunch) return;
@@ -5236,6 +5237,7 @@ class ChatService extends ChangeNotifier {
         reasoningTokens: message.reasoningTokens,
         cacheWriteTokens: message.cacheWriteTokens,
         finishUsage: message.finishUsage,
+        requestUsages: message.requestUsages,
         requestCount: message.requestCount,
       );
       await addMessageDirectly(targetConversationId, forked);
