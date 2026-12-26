@@ -17065,11 +17065,17 @@ abstract class AppLocalizations {
   /// **'Keywords'**
   String get worldBookEntryKeywordsLabel;
 
-  /// Hint telling users to type a keyword and tap + to add it.
+  /// Hint below the World Book entry keyword field when regex is off. Users can separate multiple keywords with ASCII or full-width commas and add them together with the + button or Enter.
   ///
   /// In en, this message translates to:
-  /// **'Type a keyword and tap + to add.'**
+  /// **'Separate keywords with commas, then press + or Enter to add them.'**
   String get worldBookEntryKeywordsHint;
+
+  /// Hint below the World Book entry keyword field when regex is on. The + button or Enter adds the whole input as one regular expression, keeping any commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Press + or Enter to add one pattern. Commas stay in the pattern.'**
+  String get worldBookEntryRegexHint;
 
   /// Placeholder text 'Type a keyword' in the keyword input field.
   ///
@@ -33317,6 +33323,132 @@ abstract class AppLocalizations {
   /// **'Describe what to create. Sending the first prompt starts a topic for the result and later edits.'**
   String get creationEmptyBody;
 
+  /// Video creation composer label for the mode that accepts both reference images and videos, as distinct from the first and last frame mode.
+  ///
+  /// In en, this message translates to:
+  /// **'References'**
+  String get creationReferenceMedia;
+
+  /// Video creation toolbar button and menu title for attaching reference images or videos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reference'**
+  String get creationAddMedia;
+
+  /// Video creation reference thumbnail label. A one-based number may follow it to identify the clip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference video'**
+  String get creationReferenceVideo;
+
+  /// Video creation action to pick a reference clip from the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose video'**
+  String get creationPickVideo;
+
+  /// Action on a generated video to add it as a video reference in the current draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as reference video'**
+  String get creationUseVideo;
+
+  /// Video creation action to enter a publicly accessible HTTPS video URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Video URL'**
+  String get creationVideoLink;
+
+  /// Ark video creation action accepting an HTTPS video URL or an existing asset:// ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Video URL or asset ID'**
+  String get creationVideoLinkOrAsset;
+
+  /// Video reference link dialog. Incoming links are not saved in creation history.
+  ///
+  /// In en, this message translates to:
+  /// **'Only sent to this provider. Enter the link again to retry.'**
+  String get creationVideoLinkHint;
+
+  /// When retrying creation, asks for a reference video URL that was not saved. index is the one-based video number.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter video {index}'**
+  String creationVideoReenter(int index);
+
+  /// Video creation reference mode. count is the maximum number of video inputs and seconds is the combined duration limit in seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} videos · {seconds}s total'**
+  String creationVideoLimit(int count, int seconds);
+
+  /// Explains local reference clip requirements in the creation composer. min and max are per-clip seconds, size is the megabyte limit.
+  ///
+  /// In en, this message translates to:
+  /// **'MP4 or MOV, {min}–{max}s per clip, up to {size} MB each.'**
+  String creationVideoLocalLimit(int min, int max, int size);
+
+  /// Explains why a draft video cannot be submitted after a change of model or input method.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the video or switch to a model that accepts it.'**
+  String get creationVideoUnsupported;
+
+  /// Wan video creation warning. seconds is the combined input and output duration limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Input and output videos can total up to {seconds}s.'**
+  String creationVideoDurationLimit(int seconds);
+
+  /// Desktop creation page drop target for reference images and videos.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop to add references'**
+  String get creationReferenceMediaDrop;
+
+  /// Video creation mode selector. count is the number of images and video clips retained in the other mode.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} references kept'**
+  String creationKeptMedia(int count);
+
+  /// Video creation picker title for recently generated videos available as local references.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent videos'**
+  String get creationRecentVideos;
+
+  /// Video creation setting and tooltip to choose mixed references or first and last frames.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference mode'**
+  String get creationMediaUse;
+
+  /// Shown when a local clip is dropped onto a model that accepts only video links.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a video URL for this model.'**
+  String get creationVideoLinkRequired;
+
+  /// Label for a remote video in creation history. The link is deliberately omitted from storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Video link not saved'**
+  String get creationVideoLinkMissing;
+
+  /// Empty state in the recent video reference picker.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent videos'**
+  String get creationRecentVideosEmpty;
+
+  /// Explains why a draft video URL cannot be submitted after switching to another provider. Video links can contain private access tokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the video link or switch back to the provider where you added it.'**
+  String get creationVideoDifferentProvider;
+
   /// Accessible label for the creation composer action that selects an image file as a reference.
   ///
   /// In en, this message translates to:
@@ -33377,10 +33509,10 @@ abstract class AppLocalizations {
   /// **'Recognized from the name as {model}'**
   String creationArkEndpointRecognized(String model);
 
-  /// Help for the maximum number of ordinary reference images a video model can use independently of first and last frames.
+  /// Model settings help. Setting the reference image count to zero disables images used as references, without disabling video references or first and last frames.
   ///
   /// In en, this message translates to:
-  /// **'Set to zero to hide reference image mode for this video model.'**
+  /// **'Set to zero to disable reference images for this video model.'**
   String get creationVideoReferenceLimitHelp;
 
   /// Tooltip for the number of images kept in the inactive video image mode. The count placeholder is the number of retained images.
@@ -36910,6 +37042,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send instructions'**
   String get subagentSend;
+
+  /// Settings navigation entry and page title for chats removed from the regular lists and kept for restoration.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived chats'**
+  String get chatArchiveTitle;
+
+  /// Sidebar action that moves the selected chats into the archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get chatArchiveAction;
+
+  /// Snackbar after archiving one or more chats. Count is the number of chats archived.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Archived 1 chat} other{Archived {count} chats}}'**
+  String chatArchiveSuccess(int count);
+
+  /// Setting in Archived chats for permanently deleting archived chats after a period on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-delete'**
+  String get chatArchiveAutoDelete;
+
+  /// Default retention option in Archived chats. Automatic deletion is disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep forever'**
+  String get chatArchiveForever;
+
+  /// Retention option in Archived chats. Days is the number of days from archiving until permanent deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, other{{days} days}}'**
+  String chatArchivePeriod(int days);
+
+  /// Warning when enabling or shortening automatic cleanup of archived chats. Days is the new retention period.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device, chats will be permanently deleted {days} days after you archive them. This includes chats restored from backups. Chats already past this limit will be deleted now.'**
+  String chatArchiveAutoDeleteConfirm(int days);
+
+  /// Subtitle for an archived chat kept indefinitely. Date is the localized date it was archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived {date}'**
+  String chatArchiveArchivedOn(String date);
+
+  /// Subtitle or snackbar when auto-delete is enabled. Date is the localized permanent deletion date.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes {date}'**
+  String chatArchiveDeletesOn(String date);
+
+  /// Tooltip and accessible label for restoring an archived chat to its original assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get chatArchiveRestore;
+
+  /// Snackbar confirming that a chat is back in the normal chat list.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat restored'**
+  String get chatArchiveRestored;
+
+  /// Destructive action on the Archived chats page, also used to confirm irreversible deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get chatArchiveDelete;
+
+  /// Confirmation for permanent deletion of an archived chat. Title is the user-visible chat name.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently delete “{title}” and all its messages? This cannot be undone.'**
+  String chatArchiveDeleteConfirm(String title);
+
+  /// Empty state on the Archived chats page before a search.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived chats'**
+  String get chatArchiveEmpty;
+
+  /// Error shown if archiving, restoring, deleting or updating the archive settings fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the archive. Please try again.'**
+  String get chatArchiveFailed;
+
+  /// Sidebar warning when any chat selected for archiving is still generating a reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the replies to finish before archiving these chats.'**
+  String get chatArchiveBusy;
+
+  /// Shown when a link to a favorite, image or file points to an archived chat. The user must restore it before viewing the original message.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this chat in Settings → Archived chats to open it.'**
+  String get chatArchiveOpenHint;
 }
 
 class _AppLocalizationsDelegate

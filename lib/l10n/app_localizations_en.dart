@@ -9548,7 +9548,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldBookEntryKeywordsLabel => 'Keywords';
 
   @override
-  String get worldBookEntryKeywordsHint => 'Type a keyword and tap + to add.';
+  String get worldBookEntryKeywordsHint =>
+      'Separate keywords with commas, then press + or Enter to add them.';
+
+  @override
+  String get worldBookEntryRegexHint =>
+      'Press + or Enter to add one pattern. Commas stay in the pattern.';
 
   @override
   String get worldBookEntryKeywordInputHint => 'Type a keyword';
@@ -19143,6 +19148,82 @@ class AppLocalizationsEn extends AppLocalizations {
       'Describe what to create. Sending the first prompt starts a topic for the result and later edits.';
 
   @override
+  String get creationReferenceMedia => 'References';
+
+  @override
+  String get creationAddMedia => 'Add reference';
+
+  @override
+  String get creationReferenceVideo => 'Reference video';
+
+  @override
+  String get creationPickVideo => 'Choose video';
+
+  @override
+  String get creationUseVideo => 'Use as reference video';
+
+  @override
+  String get creationVideoLink => 'Video URL';
+
+  @override
+  String get creationVideoLinkOrAsset => 'Video URL or asset ID';
+
+  @override
+  String get creationVideoLinkHint =>
+      'Only sent to this provider. Enter the link again to retry.';
+
+  @override
+  String creationVideoReenter(int index) {
+    return 'Re-enter video $index';
+  }
+
+  @override
+  String creationVideoLimit(int count, int seconds) {
+    return 'Up to $count videos · ${seconds}s total';
+  }
+
+  @override
+  String creationVideoLocalLimit(int min, int max, int size) {
+    return 'MP4 or MOV, $min–${max}s per clip, up to $size MB each.';
+  }
+
+  @override
+  String get creationVideoUnsupported =>
+      'Remove the video or switch to a model that accepts it.';
+
+  @override
+  String creationVideoDurationLimit(int seconds) {
+    return 'Input and output videos can total up to ${seconds}s.';
+  }
+
+  @override
+  String get creationReferenceMediaDrop => 'Drop to add references';
+
+  @override
+  String creationKeptMedia(int count) {
+    return '$count references kept';
+  }
+
+  @override
+  String get creationRecentVideos => 'Recent videos';
+
+  @override
+  String get creationMediaUse => 'Reference mode';
+
+  @override
+  String get creationVideoLinkRequired => 'Use a video URL for this model.';
+
+  @override
+  String get creationVideoLinkMissing => 'Video link not saved';
+
+  @override
+  String get creationRecentVideosEmpty => 'No recent videos';
+
+  @override
+  String get creationVideoDifferentProvider =>
+      'Remove the video link or switch back to the provider where you added it.';
+
+  @override
   String get creationAddReference => 'Add reference image';
 
   @override
@@ -19185,7 +19266,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creationVideoReferenceLimitHelp =>
-      'Set to zero to hide reference image mode for this video model.';
+      'Set to zero to disable reference images for this video model.';
 
   @override
   String creationKeptImageCount(int count) {
@@ -21431,4 +21512,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subagentSend => 'Send instructions';
+
+  @override
+  String get chatArchiveTitle => 'Archived chats';
+
+  @override
+  String get chatArchiveAction => 'Archive';
+
+  @override
+  String chatArchiveSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Archived $count chats',
+      one: 'Archived 1 chat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatArchiveAutoDelete => 'Auto-delete';
+
+  @override
+  String get chatArchiveForever => 'Keep forever';
+
+  @override
+  String chatArchivePeriod(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatArchiveAutoDeleteConfirm(int days) {
+    return 'On this device, chats will be permanently deleted $days days after you archive them. This includes chats restored from backups. Chats already past this limit will be deleted now.';
+  }
+
+  @override
+  String chatArchiveArchivedOn(String date) {
+    return 'Archived $date';
+  }
+
+  @override
+  String chatArchiveDeletesOn(String date) {
+    return 'Deletes $date';
+  }
+
+  @override
+  String get chatArchiveRestore => 'Restore';
+
+  @override
+  String get chatArchiveRestored => 'Chat restored';
+
+  @override
+  String get chatArchiveDelete => 'Delete permanently';
+
+  @override
+  String chatArchiveDeleteConfirm(String title) {
+    return 'Permanently delete “$title” and all its messages? This cannot be undone.';
+  }
+
+  @override
+  String get chatArchiveEmpty => 'No archived chats';
+
+  @override
+  String get chatArchiveFailed =>
+      'Could not update the archive. Please try again.';
+
+  @override
+  String get chatArchiveBusy =>
+      'Wait for the replies to finish before archiving these chats.';
+
+  @override
+  String get chatArchiveOpenHint =>
+      'Restore this chat in Settings → Archived chats to open it.';
 }

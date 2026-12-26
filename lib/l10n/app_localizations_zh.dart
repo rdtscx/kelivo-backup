@@ -9097,7 +9097,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get worldBookEntryKeywordsLabel => '关键词';
 
   @override
-  String get worldBookEntryKeywordsHint => '输入关键词后点 + 添加。';
+  String get worldBookEntryKeywordsHint => '多个关键词可用中英文逗号分隔，点 + 或按回车添加。';
+
+  @override
+  String get worldBookEntryRegexHint => '点 + 或按回车添加整条正则表达式，保留其中的逗号。';
 
   @override
   String get worldBookEntryKeywordInputHint => '输入关键词';
@@ -18045,6 +18048,79 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creationEmptyBody => '描述想要的作品，发送第一条提示词后会新建一个话题，之后的修改也会留在这里。';
 
   @override
+  String get creationReferenceMedia => '参考素材';
+
+  @override
+  String get creationAddMedia => '添加参考素材';
+
+  @override
+  String get creationReferenceVideo => '参考视频';
+
+  @override
+  String get creationPickVideo => '选择视频';
+
+  @override
+  String get creationUseVideo => '用作参考视频';
+
+  @override
+  String get creationVideoLink => '视频链接';
+
+  @override
+  String get creationVideoLinkOrAsset => '视频链接或素材 ID';
+
+  @override
+  String get creationVideoLinkHint => '仅发送给当前供应商，重试时需重新填写。';
+
+  @override
+  String creationVideoReenter(int index) {
+    return '重新填写视频 $index 的链接';
+  }
+
+  @override
+  String creationVideoLimit(int count, int seconds) {
+    return '最多 $count 段视频，共 $seconds 秒';
+  }
+
+  @override
+  String creationVideoLocalLimit(int min, int max, int size) {
+    return '请选择 MP4 或 MOV 视频，每段 $min～$max 秒，最大 $size MB。';
+  }
+
+  @override
+  String get creationVideoUnsupported => '请移除视频或切换到支持该视频的模型。';
+
+  @override
+  String creationVideoDurationLimit(int seconds) {
+    return '输入和输出视频时长合计不能超过 $seconds 秒。';
+  }
+
+  @override
+  String get creationReferenceMediaDrop => '松开以添加参考素材';
+
+  @override
+  String creationKeptMedia(int count) {
+    return '已保留 $count 份素材';
+  }
+
+  @override
+  String get creationRecentVideos => '最近的视频';
+
+  @override
+  String get creationMediaUse => '素材用途';
+
+  @override
+  String get creationVideoLinkRequired => '此模型需要通过链接添加参考视频。';
+
+  @override
+  String get creationVideoLinkMissing => '未保存视频链接';
+
+  @override
+  String get creationRecentVideosEmpty => '暂无最近的视频';
+
+  @override
+  String get creationVideoDifferentProvider => '请移除视频链接，或切回添加链接时使用的供应商。';
+
+  @override
   String get creationAddReference => '添加参考图';
 
   @override
@@ -18084,7 +18160,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get creationVideoReferenceLimitHelp => '设为 0 时，创作页将隐藏参考图模式。';
+  String get creationVideoReferenceLimitHelp => '设为 0 时，此视频模型将禁用参考图。';
 
   @override
   String creationKeptImageCount(int count) {
@@ -20096,6 +20172,69 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get subagentSend => '发送要求';
+
+  @override
+  String get chatArchiveTitle => '已归档对话';
+
+  @override
+  String get chatArchiveAction => '归档';
+
+  @override
+  String chatArchiveSuccess(int count) {
+    return '已归档 $count 个对话';
+  }
+
+  @override
+  String get chatArchiveAutoDelete => '自动删除';
+
+  @override
+  String get chatArchiveForever => '永久保留';
+
+  @override
+  String chatArchivePeriod(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String chatArchiveAutoDeleteConfirm(int days) {
+    return '这台设备会在对话归档 $days 天后永久删除它，包括从备份恢复的归档对话。已超过期限的对话将立即删除。';
+  }
+
+  @override
+  String chatArchiveArchivedOn(String date) {
+    return '归档于 $date';
+  }
+
+  @override
+  String chatArchiveDeletesOn(String date) {
+    return '将于 $date 删除';
+  }
+
+  @override
+  String get chatArchiveRestore => '恢复';
+
+  @override
+  String get chatArchiveRestored => '已恢复对话';
+
+  @override
+  String get chatArchiveDelete => '永久删除';
+
+  @override
+  String chatArchiveDeleteConfirm(String title) {
+    return '确定永久删除“$title”及其全部消息吗？此操作无法撤销。';
+  }
+
+  @override
+  String get chatArchiveEmpty => '暂无已归档对话';
+
+  @override
+  String get chatArchiveFailed => '无法更新归档，请重试。';
+
+  @override
+  String get chatArchiveBusy => '请等对话回复完成后再归档。';
+
+  @override
+  String get chatArchiveOpenHint => '此对话已归档，请先在设置里的「已归档对话」中恢复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -29191,7 +29330,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get worldBookEntryKeywordsLabel => '关键词';
 
   @override
-  String get worldBookEntryKeywordsHint => '输入关键词后点 + 添加。';
+  String get worldBookEntryKeywordsHint => '多个关键词可用中英文逗号分隔，点 + 或按回车添加。';
+
+  @override
+  String get worldBookEntryRegexHint => '点 + 或按回车添加整条正则表达式，保留其中的逗号。';
 
   @override
   String get worldBookEntryKeywordInputHint => '输入关键词';
@@ -38139,6 +38281,79 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get creationEmptyBody => '描述想要的作品，发送第一条提示词后会新建一个话题，之后的修改也会留在这里。';
 
   @override
+  String get creationReferenceMedia => '参考素材';
+
+  @override
+  String get creationAddMedia => '添加参考素材';
+
+  @override
+  String get creationReferenceVideo => '参考视频';
+
+  @override
+  String get creationPickVideo => '选择视频';
+
+  @override
+  String get creationUseVideo => '用作参考视频';
+
+  @override
+  String get creationVideoLink => '视频链接';
+
+  @override
+  String get creationVideoLinkOrAsset => '视频链接或素材 ID';
+
+  @override
+  String get creationVideoLinkHint => '仅发送给当前供应商，重试时需重新填写。';
+
+  @override
+  String creationVideoReenter(int index) {
+    return '重新填写视频 $index 的链接';
+  }
+
+  @override
+  String creationVideoLimit(int count, int seconds) {
+    return '最多 $count 段视频，共 $seconds 秒';
+  }
+
+  @override
+  String creationVideoLocalLimit(int min, int max, int size) {
+    return '请选择 MP4 或 MOV 视频，每段 $min～$max 秒，最大 $size MB。';
+  }
+
+  @override
+  String get creationVideoUnsupported => '请移除视频或切换到支持该视频的模型。';
+
+  @override
+  String creationVideoDurationLimit(int seconds) {
+    return '输入和输出视频时长合计不能超过 $seconds 秒。';
+  }
+
+  @override
+  String get creationReferenceMediaDrop => '松开以添加参考素材';
+
+  @override
+  String creationKeptMedia(int count) {
+    return '已保留 $count 份素材';
+  }
+
+  @override
+  String get creationRecentVideos => '最近的视频';
+
+  @override
+  String get creationMediaUse => '素材用途';
+
+  @override
+  String get creationVideoLinkRequired => '此模型需要通过链接添加参考视频。';
+
+  @override
+  String get creationVideoLinkMissing => '未保存视频链接';
+
+  @override
+  String get creationRecentVideosEmpty => '暂无最近的视频';
+
+  @override
+  String get creationVideoDifferentProvider => '请移除视频链接，或切回添加链接时使用的供应商。';
+
+  @override
   String get creationAddReference => '添加参考图';
 
   @override
@@ -38178,7 +38393,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String get creationVideoReferenceLimitHelp => '设为 0 时，创作页将隐藏参考图模式。';
+  String get creationVideoReferenceLimitHelp => '设为 0 时，此视频模型将禁用参考图。';
 
   @override
   String creationKeptImageCount(int count) {
@@ -40190,6 +40405,69 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get subagentSend => '发送要求';
+
+  @override
+  String get chatArchiveTitle => '已归档对话';
+
+  @override
+  String get chatArchiveAction => '归档';
+
+  @override
+  String chatArchiveSuccess(int count) {
+    return '已归档 $count 个对话';
+  }
+
+  @override
+  String get chatArchiveAutoDelete => '自动删除';
+
+  @override
+  String get chatArchiveForever => '永久保留';
+
+  @override
+  String chatArchivePeriod(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String chatArchiveAutoDeleteConfirm(int days) {
+    return '这台设备会在对话归档 $days 天后永久删除它，包括从备份恢复的归档对话。已超过期限的对话将立即删除。';
+  }
+
+  @override
+  String chatArchiveArchivedOn(String date) {
+    return '归档于 $date';
+  }
+
+  @override
+  String chatArchiveDeletesOn(String date) {
+    return '将于 $date 删除';
+  }
+
+  @override
+  String get chatArchiveRestore => '恢复';
+
+  @override
+  String get chatArchiveRestored => '已恢复对话';
+
+  @override
+  String get chatArchiveDelete => '永久删除';
+
+  @override
+  String chatArchiveDeleteConfirm(String title) {
+    return '确定永久删除“$title”及其全部消息吗？此操作无法撤销。';
+  }
+
+  @override
+  String get chatArchiveEmpty => '暂无已归档对话';
+
+  @override
+  String get chatArchiveFailed => '无法更新归档，请重试。';
+
+  @override
+  String get chatArchiveBusy => '请等对话回复完成后再归档。';
+
+  @override
+  String get chatArchiveOpenHint => '此对话已归档，请先在设置里的「已归档对话」中恢复。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -49322,7 +49600,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get worldBookEntryKeywordsLabel => '關鍵詞';
 
   @override
-  String get worldBookEntryKeywordsHint => '輸入關鍵詞後點 + 新增。';
+  String get worldBookEntryKeywordsHint => '多個關鍵字可用中英文逗號分隔，點 + 或按 Enter 新增。';
+
+  @override
+  String get worldBookEntryRegexHint => '點 + 或按 Enter 新增整條正規表示式，保留其中的逗號。';
 
   @override
   String get worldBookEntryKeywordInputHint => '輸入關鍵詞';
@@ -58333,6 +58614,79 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get creationEmptyBody => '描述你想創作的內容。送出第一則提示詞後，會為結果建立一個話題，之後的修改也會留在這裡。';
 
   @override
+  String get creationReferenceMedia => '參考素材';
+
+  @override
+  String get creationAddMedia => '新增參考素材';
+
+  @override
+  String get creationReferenceVideo => '參考影片';
+
+  @override
+  String get creationPickVideo => '選擇影片';
+
+  @override
+  String get creationUseVideo => '用作參考影片';
+
+  @override
+  String get creationVideoLink => '影片連結';
+
+  @override
+  String get creationVideoLinkOrAsset => '影片連結或素材 ID';
+
+  @override
+  String get creationVideoLinkHint => '僅傳送給目前供應商，重試時需重新填寫。';
+
+  @override
+  String creationVideoReenter(int index) {
+    return '重新填寫影片 $index 的連結';
+  }
+
+  @override
+  String creationVideoLimit(int count, int seconds) {
+    return '最多 $count 段影片，共 $seconds 秒';
+  }
+
+  @override
+  String creationVideoLocalLimit(int min, int max, int size) {
+    return '請選擇 MP4 或 MOV 影片，每段 $min～$max 秒，最大 $size MB。';
+  }
+
+  @override
+  String get creationVideoUnsupported => '請移除影片或切換到支援該影片的模型。';
+
+  @override
+  String creationVideoDurationLimit(int seconds) {
+    return '輸入和輸出影片時長合計不能超過 $seconds 秒。';
+  }
+
+  @override
+  String get creationReferenceMediaDrop => '放開以新增參考素材';
+
+  @override
+  String creationKeptMedia(int count) {
+    return '已保留 $count 份素材';
+  }
+
+  @override
+  String get creationRecentVideos => '最近的影片';
+
+  @override
+  String get creationMediaUse => '素材用途';
+
+  @override
+  String get creationVideoLinkRequired => '此模型需要透過連結加入參考影片。';
+
+  @override
+  String get creationVideoLinkMissing => '未儲存影片連結';
+
+  @override
+  String get creationRecentVideosEmpty => '暫無最近的影片';
+
+  @override
+  String get creationVideoDifferentProvider => '請移除影片連結，或切回新增連結時使用的供應商。';
+
+  @override
   String get creationAddReference => '新增參考圖';
 
   @override
@@ -58372,7 +58726,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get creationVideoReferenceLimitHelp => '設為 0 時，創作頁將隱藏參考圖模式。';
+  String get creationVideoReferenceLimitHelp => '設為 0 時，此影片模型將停用參考圖。';
 
   @override
   String creationKeptImageCount(int count) {
@@ -60430,4 +60784,72 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get subagentSend => '傳送指示';
+
+  @override
+  String get chatArchiveTitle => '已封存對話';
+
+  @override
+  String get chatArchiveAction => '封存';
+
+  @override
+  String chatArchiveSuccess(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已封存 $count 個對話',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatArchiveAutoDelete => '自動刪除';
+
+  @override
+  String get chatArchiveForever => '永久保留';
+
+  @override
+  String chatArchivePeriod(int days) {
+    return '$days 天';
+  }
+
+  @override
+  String chatArchiveAutoDeleteConfirm(int days) {
+    return '這台裝置會在對話封存 $days 天後永久刪除它，包括從備份還原的封存對話。已超過期限的對話將立即刪除。';
+  }
+
+  @override
+  String chatArchiveArchivedOn(String date) {
+    return '封存於 $date';
+  }
+
+  @override
+  String chatArchiveDeletesOn(String date) {
+    return '將於 $date 刪除';
+  }
+
+  @override
+  String get chatArchiveRestore => '還原';
+
+  @override
+  String get chatArchiveRestored => '已還原對話';
+
+  @override
+  String get chatArchiveDelete => '永久刪除';
+
+  @override
+  String chatArchiveDeleteConfirm(String title) {
+    return '確定要永久刪除「$title」及其所有訊息嗎？此操作無法復原。';
+  }
+
+  @override
+  String get chatArchiveEmpty => '尚無已封存對話';
+
+  @override
+  String get chatArchiveFailed => '無法更新封存，請再試一次。';
+
+  @override
+  String get chatArchiveBusy => '請等待回覆完成後再封存這些對話。';
+
+  @override
+  String get chatArchiveOpenHint => '請先在設定 →「已封存對話」中還原此對話，才能開啟。';
 }
